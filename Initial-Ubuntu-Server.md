@@ -40,3 +40,29 @@ sudo setcap cap_net_bind_service=+ep /usr/local/bin/node
 sh install.sh
 rm install.sh
 ```
+
+## Install pm2
+```code
+sudo npm install pm2 -g --unsafe-perm
+sudo env PATH=$PATH:/usr/local/bin pm2 startup ubuntu -u [username]
+```
+
+## Server tuning
+get auth for Node to use 80 & 443 port
+```code
+sudo setcap cap_net_bind_service=+ep /usr/local/bin/node
+```
+enhance max connections
+```code
+sudo vi /etc/security/limits.conf
+```
+```code
+localadmin soft nofile 20480 
+localadmin hard nofile 20480
+```
+```code
+sudo vi /etc/pam.d/common-session
+session required pam_limits.so
+sudo vi /etc/profile
+ulimit -SHn 20480
+```
